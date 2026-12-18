@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050a1c">
+<title>Space PlayStation | قائمة المشروبات</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23050a1c'/%3E%3Ctext x='16' y='23' font-size='18' font-family='Arial' font-weight='bold' text-anchor='middle' fill='%234aa8ff'%3ES%3C/text%3E%3C/svg%3E">
+
+<script>
+/* ============================================================
+   عدّل الأسعار من هنا  ←  غيّر الأرقام بس ومتلمسش أي حاجة تانية
+   ============================================================ */
+
+const SHOP = {
+  name: "Space PlayStation",
+  phone: "01XXXXXXXXX",   /* ← رقم المحل هنا */
+  note: "اسأل عن العروض",
+  tagline: "YOUR SPACE. YOUR GAME. YOUR VIBE."
+};
+
+/* كل سطر: [الاسم بالعربي، الاسم بالإنجليزي، السعر] */
+const MENU = [
+  { ar: "مشروبات ساقعة", en: "COLD DRINKS", items: [
+    ["مياه", "Water", 10],
+    ["بيبسي", "Pepsi", 25],
+    ["سفن أب", "7UP", 25],
+    ["تويست", "Twist", 25],
+    ["في كولا", "V Cola", 25],
+    ["ريد بول", "Red Bull", 60]
+  ]},
+  { ar: "مشروبات ساخنة", en: "HOT DRINKS", items: [
+    ["قهوة", "Coffee", 25],
+    ["شاي", "Tea", 15],
+    ["نسكافيه", "Nescafe", 30],
+    ["ينسون", "Anise", 15],
+    ["نعناع", "Mint", 15],
+    ["كركديه", "Hibiscus", 15],
+    ["قرفة", "Cinnamon", 15],
+    ["زنجبيل", "Ginger", 15],
+    ["تيليو", "Linden Tea", 15],
+    ["حلبة", "Fenugreek", 15],
+    ["ليمون ساخن", "Hot Lemon", 15],
+    ["هوت شوكوليت", "Hot Chocolate", 30],
+    ["كابتشينو كلاسيك", "Classic Cappuccino", 30],
+    ["كابتشينو بندق", "Hazelnut Cappuccino", 30],
+    ["كابتشينو كراميل", "Caramel Cappuccino", 30],
+    ["كابتشينو فانيليا", "Vanilla Cappuccino", 30]
+  ]}
+];
+</script>
+
+<style>
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  min-height:100vh;
+  padding:12px 12px 24px;
+  color:#eaf2ff;
+  background:
+    radial-gradient(120% 55% at 50% 0%, rgba(32,92,225,.32), rgba(5,10,28,0) 62%),
+    radial-gradient(95% 50% at 50% 100%, rgba(18,58,160,.22), rgba(5,10,28,0) 65%),
+    #050a1c;
+  font-family:system-ui,-apple-system,"Segoe UI","Noto Kufi Arabic","Noto Naskh Arabic",Tahoma,Arial,sans-serif;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:
+    radial-gradient(1.3px 1.3px at 22px 34px,#fff,transparent 60%),
+    radial-gradient(1px 1px at 118px 92px,rgba(190,220,255,.9),transparent 60%),
+    radial-gradient(1.6px 1.6px at 208px 48px,rgba(255,255,255,.85),transparent 60%),
+    radial-gradient(1px 1px at 64px 158px,rgba(170,205,255,.8),transparent 60%),
+    radial-gradient(1.1px 1.1px at 176px 186px,rgba(255,255,255,.6),transparent 60%);
+  background-size:250px 210px;
+  opacity:.7;
+  animation:tw 5s ease-in-out infinite alternate;
+}
+@keyframes tw{from{opacity:.42}to{opacity:.82}}
+@media (prefers-reduced-motion:reduce){body::before{animation:none}}
+
+.frame{
+  position:relative;z-index:1;max-width:520px;margin:0 auto;
+  padding:16px 14px 18px;
+  border:1px solid rgba(72,150,255,.55);
+  border-radius:18px;
+  background:linear-gradient(180deg,rgba(10,22,54,.93),rgba(6,12,32,.95));
+  box-shadow:0 0 22px rgba(40,130,255,.35),0 0 62px rgba(20,80,200,.18),inset 0 0 30px rgba(30,90,200,.14);
+}
+
+.hero{text-align:center;padding:4px 4px 14px;margin-bottom:14px;border-bottom:1px solid rgba(72,150,255,.3)}
+.hero h1{
+  margin:0;direction:ltr;
+  font-size:clamp(2.5rem,14.5vw,3.5rem);line-height:1;
+  letter-spacing:.14em;font-weight:900;color:#f4f9ff;
+  text-shadow:0 0 10px rgba(96,178,255,.95),0 0 26px rgba(40,120,255,.8),0 0 54px rgba(20,80,220,.55);
+}
+.hero .ps{
+  margin-top:9px;direction:ltr;
+  font-size:.92rem;font-weight:800;letter-spacing:.42em;color:#9cc8ff;
+  text-shadow:0 0 12px rgba(60,140,255,.85);
+}
+.hero .kind{margin-top:11px;font-size:.86rem;color:#bcd6ff}
+.hero .kind .sep{opacity:.45;margin:0 7px}
+.hero .kind .en{font-size:.7rem;letter-spacing:.16em;color:#7fb0ff}
+
+.card{
+  margin-bottom:12px;padding:10px 12px 6px;
+  border:1px solid rgba(70,145,255,.4);border-radius:14px;
+  background:linear-gradient(180deg,rgba(12,26,62,.78),rgba(7,14,36,.78));
+  box-shadow:0 0 14px rgba(40,130,255,.18),inset 0 0 18px rgba(30,90,200,.1);
+}
+.card-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:2px 2px 9px;border-bottom:1px solid rgba(70,145,255,.35)}
+.card-head h2{margin:0;font-size:1.04rem;font-weight:800;color:#eaf4ff;text-shadow:0 0 10px rgba(70,150,255,.55)}
+.card-head .en{direction:ltr;font-size:.66rem;font-weight:800;letter-spacing:.16em;color:#7fb0ff}
+
+ul.items{list-style:none;margin:0;padding:0}
+ul.items li{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;padding:9px 2px;border-bottom:1px solid rgba(70,145,255,.14)}
+ul.items li:last-child{border-bottom:0}
+.nm .ar{font-size:1.04rem;font-weight:600;color:#e9f2ff}
+.nm .en{direction:ltr;text-align:right;margin-top:2px;font-size:.68rem;letter-spacing:.04em;color:#88b4f0;opacity:.9}
+.pr{display:flex;align-items:baseline;gap:4px;white-space:nowrap}
+.pr b{font-size:1.45rem;font-weight:800;color:#fff;text-shadow:0 0 10px rgba(96,178,255,.8)}
+.pr i{font-style:normal;font-size:.62rem;letter-spacing:.06em;color:#8fbaff}
+
+.foot{margin-top:14px;padding-top:13px;text-align:center;border-top:1px solid rgba(72,150,255,.3)}
+.foot .brand{direction:ltr;font-size:1.05rem;font-weight:800;letter-spacing:.05em;color:#f2f8ff;text-shadow:0 0 12px rgba(70,150,255,.6)}
+.foot .ask{margin-top:5px;font-size:.95rem;color:#bcd6ff}
+.foot .phone{display:inline-block;margin-top:9px;direction:ltr;font-size:1.3rem;font-weight:800;letter-spacing:.08em;color:#fff;text-decoration:none;text-shadow:0 0 12px rgba(96,178,255,.85)}
+.foot .tag{margin-top:12px;direction:ltr;font-size:.6rem;letter-spacing:.22em;color:#6fa2e8;opacity:.85}
+</style>
+</head>
+<body>
+<div class="frame">
+
+  <header class="hero">
+    <h1>SPACE</h1>
+    <div class="ps">PLAY STATION</div>
+    <div class="kind">قائمة المشروبات<span class="sep">|</span><span class="en">DRINKS MENU</span></div>
+  </header>
+
+  <main id="menu"></main>
+
+  <footer class="foot">
+    <div class="brand" id="brand"></div>
+    <div class="ask" id="ask"></div>
+    <a class="phone" id="phone" href="#"></a>
+    <div class="tag" id="tag"></div>
+  </footer>
+
+</div>
+
+<script>
+(function(){
+  var frag = document.createDocumentFragment();
+  MENU.forEach(function(sec){
+    var s = document.createElement('section'); s.className = 'card';
+    var head = document.createElement('div'); head.className = 'card-head';
+    var h2 = document.createElement('h2'); h2.textContent = sec.ar;
+    var en = document.createElement('span'); en.className = 'en'; en.textContent = sec.en; en.dir = 'ltr';
+    head.appendChild(h2); head.appendChild(en);
+    var ul = document.createElement('ul'); ul.className = 'items';
+    sec.items.forEach(function(row){
+      var li = document.createElement('li');
+      var nm = document.createElement('div'); nm.className = 'nm';
+      var ar = document.createElement('div'); ar.className = 'ar'; ar.textContent = row[0];
+      var e  = document.createElement('div'); e.className = 'en'; e.textContent = row[1]; e.dir = 'ltr';
+      nm.appendChild(ar); nm.appendChild(e);
+      var pr = document.createElement('div'); pr.className = 'pr';
+      var b = document.createElement('b'); b.textContent = row[2];
+      var cur = document.createElement('i'); cur.textContent = 'ج.م';
+      pr.appendChild(b); pr.appendChild(cur);
+      li.appendChild(nm); li.appendChild(pr);
+      ul.appendChild(li);
+    });
+    s.appendChild(head); s.appendChild(ul); frag.appendChild(s);
+  });
+  document.getElementById('menu').appendChild(frag);
+
+  document.getElementById('brand').textContent = SHOP.name;
+  document.getElementById('ask').textContent = SHOP.note;
+  var ph = document.getElementById('phone');
+  ph.textContent = SHOP.phone;
+  ph.href = 'tel:' + SHOP.phone.replace(/\s/g,'');
+  document.getElementById('tag').textContent = SHOP.tagline;
+})();
+</script>
+</body>
+</html>
