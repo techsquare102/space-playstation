@@ -14,9 +14,19 @@
 
 const SHOP = {
   name: "Space PlayStation",
-  phone: "01XXXXXXXXX",   /* ← رقم المحل هنا */
+  phone: "",              /* ← حط رقم المحل هنا لما يوصلك (سيبه فاضي دلوقتي، مفيش رقم وهمي) */
   note: "اسأل عن العروض",
   tagline: "YOUR SPACE. YOUR GAME. YOUR VIBE."
+};
+
+/* أسعار اللعب — القسم جاهز وفاضي، حط الأرقام هنا لما تيجي.
+   كل سطر: [الاسم بالعربي، الاسم بالإنجليزي، السعر]
+   مثال: ["نص ساعة", "30 Minutes", 20]  ← شيل علامات التعليق من السطر */
+const PLAY = {
+  ar: "أسعار اللعب",
+  en: "PLAY PRICES",
+  items: [
+  ]
 };
 
 /* كل سطر: [الاسم بالعربي، الاسم بالإنجليزي، السعر] */
@@ -127,6 +137,7 @@ ul.items li:last-child{border-bottom:0}
 .foot .brand{direction:ltr;font-size:1.05rem;font-weight:800;letter-spacing:.05em;color:#f2f8ff;text-shadow:0 0 12px rgba(70,150,255,.6)}
 .foot .ask{margin-top:5px;font-size:.95rem;color:#bcd6ff}
 .foot .phone{display:inline-block;margin-top:9px;direction:ltr;font-size:1.3rem;font-weight:800;letter-spacing:.08em;color:#fff;text-decoration:none;text-shadow:0 0 12px rgba(96,178,255,.85)}
+.credit{max-width:520px;margin:14px auto 0;text-align:center;direction:ltr;font-size:.58rem;font-weight:600;letter-spacing:.18em;color:#3f5069}
 .foot .tag{margin-top:12px;direction:ltr;font-size:.6rem;letter-spacing:.22em;color:#6fa2e8;opacity:.85}
 </style>
 </head>
@@ -150,10 +161,13 @@ ul.items li:last-child{border-bottom:0}
 
 </div>
 
+<div class="credit">ZedSystem</div>
+
 <script>
 (function(){
   var frag = document.createDocumentFragment();
-  MENU.forEach(function(sec){
+  [PLAY].concat(MENU).forEach(function(sec){
+    if (!sec.items || !sec.items.length) return;
     var s = document.createElement('section'); s.className = 'card';
     var head = document.createElement('div'); head.className = 'card-head';
     var h2 = document.createElement('h2'); h2.textContent = sec.ar;
@@ -180,8 +194,12 @@ ul.items li:last-child{border-bottom:0}
   document.getElementById('brand').textContent = SHOP.name;
   document.getElementById('ask').textContent = SHOP.note;
   var ph = document.getElementById('phone');
-  ph.textContent = SHOP.phone;
-  ph.href = 'tel:' + SHOP.phone.replace(/\s/g,'');
+  if (SHOP.phone) {
+    ph.textContent = SHOP.phone;
+    ph.href = 'tel:' + SHOP.phone.replace(/\s/g,'');
+  } else {
+    ph.hidden = true;
+  }
   document.getElementById('tag').textContent = SHOP.tagline;
 })();
 </script>
