@@ -14,18 +14,24 @@
 
 const SHOP = {
   name: "Space PlayStation",
-  phone: "",              /* ← حط رقم المحل هنا لما يوصلك (سيبه فاضي دلوقتي، مفيش رقم وهمي) */
+  phone: "01145917734",   /* ← رقم المحل */
   note: "اسأل عن العروض",
   tagline: "YOUR SPACE. YOUR GAME. YOUR VIBE."
 };
 
-/* أسعار اللعب — القسم جاهز وفاضي، حط الأرقام هنا لما تيجي.
-   كل سطر: [الاسم بالعربي، الاسم بالإنجليزي، السعر]
-   مثال: ["نص ساعة", "30 Minutes", 20]  ← شيل علامات التعليق من السطر */
+/* أسعار اللعب (جنيه / الساعة) — كل سطر: [الاسم بالعربي، الاسم بالإنجليزي، السعر] */
 const PLAY = {
   ar: "أسعار اللعب",
   en: "PLAY PRICES",
+  hint: "الأسعار بالجنيه للساعة",
+  note: "أسعار غرف VIP من السبت للأربعاء",
   items: [
+    ["PS4 سينجل", "PS4 Single", 40],
+    ["PS5 سينجل", "PS5 Single", 60],
+    ["PS4 مالتي", "PS4 Multi", 50],
+    ["PS5 مالتي", "PS5 Multi", 80],
+    ["غرف VIP سينجل", "VIP Single", 80],
+    ["غرف VIP مالتي", "VIP Multi", 100]
   ]
 };
 
@@ -154,7 +160,9 @@ body::after{
 .card-head h2{margin:0;font-size:1.04rem;font-weight:800;color:#eaf4ff;text-shadow:0 0 10px rgba(70,150,255,.55)}
 .card-head .en{direction:ltr;font-size:.66rem;font-weight:800;letter-spacing:.16em;color:#7fb0ff}
 
+.card .hint{margin:0 2px 2px;font-size:.66rem;color:#7fb0ff;opacity:.95}
 ul.items{list-style:none;margin:0;padding:0}
+.card .note{margin:8px 2px 6px;padding-top:8px;border-top:1px solid rgba(70,145,255,.14);text-align:center;font-size:.7rem;color:#9ab6dd}
 ul.items li{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;padding:9px 2px;border-bottom:1px solid rgba(70,145,255,.14)}
 ul.items li:last-child{border-bottom:0}
 .nm .ar{font-size:1.04rem;font-weight:600;color:#e9f2ff}
@@ -217,7 +225,11 @@ ul.items li:last-child{border-bottom:0}
       li.appendChild(nm); li.appendChild(pr);
       ul.appendChild(li);
     });
-    s.appendChild(head); s.appendChild(ul); frag.appendChild(s);
+    s.appendChild(head);
+    if (sec.hint) { var hint = document.createElement('div'); hint.className = 'hint'; hint.textContent = sec.hint; s.appendChild(hint); }
+    s.appendChild(ul);
+    if (sec.note) { var note = document.createElement('div'); note.className = 'note'; note.textContent = sec.note; s.appendChild(note); }
+    frag.appendChild(s);
   });
   document.getElementById('menu').appendChild(frag);
 
