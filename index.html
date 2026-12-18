@@ -77,17 +77,29 @@ body{
 body::before{
   content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
   background-image:
-    radial-gradient(1.3px 1.3px at 22px 34px,#fff,transparent 60%),
-    radial-gradient(1px 1px at 118px 92px,rgba(190,220,255,.9),transparent 60%),
-    radial-gradient(1.6px 1.6px at 208px 48px,rgba(255,255,255,.85),transparent 60%),
-    radial-gradient(1px 1px at 64px 158px,rgba(170,205,255,.8),transparent 60%),
-    radial-gradient(1.1px 1.1px at 176px 186px,rgba(255,255,255,.6),transparent 60%);
+    radial-gradient(1.6px 1.6px at 22px 34px,#fff,transparent 60%),
+    radial-gradient(1.2px 1.2px at 118px 92px,rgba(205,228,255,.95),transparent 60%),
+    radial-gradient(2px 2px at 208px 48px,rgba(255,255,255,.95),transparent 60%),
+    radial-gradient(1.3px 1.3px at 64px 158px,rgba(185,215,255,.9),transparent 60%),
+    radial-gradient(1.1px 1.1px at 176px 186px,rgba(255,255,255,.8),transparent 60%),
+    radial-gradient(1.4px 1.4px at 96px 10px,rgba(255,255,255,.85),transparent 60%),
+    radial-gradient(1px 1px at 232px 128px,rgba(195,222,255,.9),transparent 60%);
   background-size:250px 210px;
-  opacity:.7;
+  opacity:.85;
   animation:tw 5s ease-in-out infinite alternate;
 }
+body::after{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:
+    radial-gradient(2.6px 2.6px at 80px 60px,rgba(255,255,255,.95),transparent 60%),
+    radial-gradient(2.2px 2.2px at 300px 240px,rgba(200,226,255,.9),transparent 60%),
+    radial-gradient(2.8px 2.8px at 460px 120px,rgba(255,255,255,.85),transparent 60%);
+  background-size:520px 430px;
+  opacity:.75;
+  animation:tw 7s ease-in-out infinite alternate;
+}
 @keyframes tw{from{opacity:.42}to{opacity:.82}}
-@media (prefers-reduced-motion:reduce){body::before{animation:none}}
+@media (prefers-reduced-motion:reduce){body::before,body::after{animation:none}}
 
 .frame{
   position:relative;z-index:1;max-width:520px;margin:0 auto;
